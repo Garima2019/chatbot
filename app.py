@@ -106,7 +106,7 @@ if page == "🏠  Home":
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    model       = st.session_state.get("model", "llama-3.1-8b-instant")
+    model       = st.session_state.get("model", "llama-3.3-70b-versatile")
     temperature = st.session_state.get("temperature", 0.3)
 
     # ── Handle quick-ask ──
@@ -328,7 +328,7 @@ from groq import Groq
 client = Groq()  # reads GROQ_API_KEY from .env automatically
 
 stream = client.chat.completions.create(
-    model="llama-3.1-8b-instant",
+    model="llama-3.3-70b-versatile",
     temperature=0.3,
     messages=primed_messages,
     stream=True,
@@ -339,7 +339,7 @@ for chunk in stream:
         st.markdown("""
 | Model | Best for |
 |---|---|
-| `llama-3.1-8b-instant` | Highest quality — recommended for finance |
+| `llama-3.3-70b-versatile` | Highest quality — recommended for finance |
 | `mixtral-8x7b-32768` | Long context window (32k tokens) |
         """)
 
@@ -349,7 +349,7 @@ from langchain_groq import ChatGroq
 from langchain.memory import ConversationBufferMemory
 from langchain.chains import ConversationChain
 
-llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.3)
+llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.3)
 memory = ConversationBufferMemory()
 chain = ConversationChain(llm=llm, memory=memory)
 
@@ -377,9 +377,9 @@ elif page == "⚙️  Settings":
     st.markdown("### 🤖 Model Configuration")
     model = st.selectbox(
         "LLM Model",
-        ["llama-3.1-8b-instant", "mixtral-8x7b-32768"],
-        index=["llama-3.1-8b-instant", "mixtral-8x7b-32768"].index(
-            st.session_state.get("model", "llama-3.1-8b-instant")
+        ["llama-3.3-70b-versatile", "mixtral-8x7b-32768"],
+        index=["llama-3.3-70b-versatile", "mixtral-8x7b-32768"].index(
+            st.session_state.get("model", "llama-3.3-70b-versatile")
         ),
         help="llama-3.1-8b-instant gives the best formal responses for financial queries"
     )
